@@ -1,0 +1,56 @@
+{
+    "log_file": "data/logs/app.log",
+    "state_file": "data/state.json",
+    "database": "data/incidents.db",
+    "parse_error_file": "data/logs/parse_errors.log",
+    "monitoring_interval_seconds": 30,
+    "duplicate_window_minutes": 5,
+    "rules": [
+        {
+            "name": "Database Connection Timeout",
+            "pattern": "database connection timeout",
+            "severity": "High",
+            "explanation": "The app could not connect to the database in time.",
+            "action": "Check that the database is running, the network is working, and the connection settings are correct."
+        },
+        {
+            "name": "Payment Service Unavailable",
+            "pattern": "payment service unavailable",
+            "severity": "High",
+            "explanation": "The payment service is not answering, so customers may not be able to pay.",
+            "action": "Check if the payment service is running and look at its own logs."
+        },
+        {
+            "name": "Disk Space Low",
+            "pattern": "disk space low",
+            "severity": "Medium",
+            "explanation": "The server is running out of storage space.",
+            "action": "Delete old files or logs, or add more disk space."
+        },
+        {
+            "name": "Authentication Failure",
+            "pattern": "authentication failed",
+            "severity": "Medium",
+            "explanation": "Someone tried to log in and failed. Many failures in a row may mean an attack.",
+            "action": "Check who is trying to log in and how often."
+        },
+        {
+            "name": "Slow Response",
+            "pattern": "slow response time",
+            "severity": "Low",
+            "explanation": "The app is answering slower than normal.",
+            "action": "Watch it. If it keeps happening, check the server load."
+        },
+        {
+            "name": "High Memory Usage",
+            "pattern": "memory usage",
+            "severity": "Low",
+            "explanation": "The app is using a lot of memory.",
+            "action": "Watch it. If it keeps going up, restart the app or look for a memory leak."
+        }
+    ],
+    "unknown_error_severity": {
+        "CRITICAL": "High",
+        "ERROR": "Medium"
+    }
+}
