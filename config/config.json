@@ -5,6 +5,14 @@
     "parse_error_file": "data/logs/parse_errors.log",
     "monitoring_interval_seconds": 30,
     "duplicate_window_minutes": 5,
+    "anomaly": {
+        "model_file": "models/anomaly_model.joblib",
+        "min_lines_per_minute": 10,
+        "name": "Unusual Activity Burst",
+        "severity": "High",
+        "explanation": "In one minute, the app wrote many more errors or warnings than normal. Something may be failing.",
+        "action": "Look at the errors from that minute to find what started the problem."
+    },
     "rules": [
         {
             "name": "Database Connection Timeout",
